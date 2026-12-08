@@ -10,7 +10,7 @@
   <style>
     :root {
       --bg-dark: #09090b;
-      --card-bg: rgba(24, 24, 27, 0.9);
+      --card-bg: rgba(24, 24, 27, 0.92);
       --input-bg: #121215;
       --border: rgba(255, 255, 255, 0.09);
       --text-main: #fafafa;
@@ -36,83 +36,153 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 24px 16px 100px;
-      transition: background 0.3s ease;
+      padding: 18px 16px 100px;
     }
 
-    /* Visual diferenciado exclusivo quando o Administrador está logado */
-    body.modo-admin-ativo {
+    /* Tema exclusivo do Dashboard Administrativo */
+    body.admin-dashboard-mode {
+      background-color: #07090d;
       background-image: 
-        radial-gradient(circle at 15% 10%, rgba(245, 158, 11, 0.18) 0%, transparent 45%),
-        radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.12) 0%, transparent 45%);
+        radial-gradient(circle at 10% 5%, rgba(245, 158, 11, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 90% 20%, rgba(16, 185, 129, 0.12) 0%, transparent 45%);
     }
 
     .container {
       width: 100%;
-      max-width: 490px;
+      max-width: 520px;
     }
 
-    /* Barra superior exclusiva do Administrador */
-    .admin-banner {
-      display: none;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(16, 185, 129, 0.12) 100%);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 18px;
-      align-items: center;
+    /* Barra de navegação superior (Entrar / Cadastrar ou Perfil Logado) */
+    .navbar-auth {
+      display: flex;
       justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.15);
+      align-items: center;
+      margin-bottom: 18px;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 16px;
     }
 
-    .admin-banner-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .admin-banner-title {
-      font-size: 0.82rem;
+    .nav-brand {
+      font-size: 0.8rem;
       font-weight: 700;
-      color: #fbbf24;
+      color: var(--text-muted);
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    .admin-banner-sub {
-      font-size: 0.72rem;
-      color: #d4d4d8;
-    }
-
-    .admin-banner-actions {
+    .nav-buttons {
       display: flex;
-      gap: 6px;
+      gap: 8px;
+      align-items: center;
     }
 
-    .btn-admin-painel {
-      background: var(--admin-gradient);
-      color: #09090b;
-      border: none;
-      border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-admin-sair {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #e4e4e7;
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 0.73rem;
+    .btn-nav-outline {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.2s;
     }
 
+    .btn-nav-outline:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-nav-solid {
+      background: var(--ig-gradient);
+      border: none;
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      color: #ddd6fe;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    /* Modal estilo Rede Social (Entrar / Criar Conta) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2000;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: #141418;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #0c0c0f;
+      padding: 4px;
+      border-radius: 13px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .auth-tab {
+      padding: 9px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: #232329;
+      color: #fff;
+    }
+
+    /* Cabeçalho Perfil Público */
     .profile-header {
       display: flex;
       flex-direction: column;
@@ -129,11 +199,6 @@
       background: var(--ig-gradient);
       margin-bottom: 10px;
       box-shadow: 0 8px 25px rgba(220, 39, 67, 0.35);
-    }
-
-    body.modo-admin-ativo .avatar-ring {
-      background: var(--admin-gradient);
-      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.35);
     }
 
     .avatar-inner {
@@ -190,22 +255,17 @@
       color: var(--text-muted);
       font-size: 0.88rem;
       line-height: 1.45;
-      max-width: 380px;
+      max-width: 390px;
     }
 
     .card-box {
       background: var(--card-bg);
       backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: 24px;
       padding: 20px;
       box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
       margin-bottom: 28px;
-    }
-
-    body.modo-admin-ativo .card-box {
-      border-color: rgba(245, 158, 11, 0.28);
     }
 
     .textarea-wrapper {
@@ -262,10 +322,6 @@
       background: var(--private-gradient);
     }
 
-    .btn-primary:active {
-      transform: scale(0.98);
-    }
-
     .btn-primary:disabled {
       opacity: 0.6;
       cursor: not-allowed;
@@ -300,11 +356,11 @@
       background: var(--input-bg);
       border: 1px solid var(--border);
       border-radius: 13px;
-      padding: 11px 13px;
+      padding: 12px 14px;
       color: var(--text-main);
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       outline: none;
-      margin-bottom: 11px;
+      margin-bottom: 12px;
     }
 
     .input-field:focus {
@@ -313,10 +369,10 @@
 
     .input-label {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .status-erro {
@@ -442,6 +498,134 @@
       font-size: 0.84rem;
     }
 
+    /* ===================================================================== */
+    /* DESIGN EXCLUSIVO: DASHBOARD DO ADMINISTRADOR (WALLISON)               */
+    /* ===================================================================== */
+    #adminDashboardView {
+      display: none;
+    }
+
+    .admin-hero {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, rgba(16, 185, 129, 0.08) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .admin-hero-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      padding: 2px;
+      background: var(--admin-gradient);
+      flex-shrink: 0;
+    }
+
+    .admin-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .admin-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: #12151c;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fbbf24;
+      display: block;
+    }
+
+    .stat-lbl {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .admin-main-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #10131a;
+      padding: 5px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 18px;
+    }
+
+    .admin-main-tab {
+      padding: 11px;
+      border: none;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .admin-main-tab.active {
+      background: var(--admin-gradient);
+      color: #09090b;
+    }
+
+    .admin-item-card {
+      background: #12151c;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .admin-item-card.pendente {
+      border-color: rgba(245, 158, 11, 0.5);
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.08);
+    }
+
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      font-size: 0.7rem;
+      color: #a1a1aa;
+    }
+
+    .meta-tag {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* Balão flutuante para visitantes */
     .fab-chat {
       position: fixed;
       bottom: 22px;
@@ -458,17 +642,6 @@
       align-items: center;
       justify-content: center;
       z-index: 999;
-      transition: transform 0.2s;
-    }
-
-    body.modo-admin-ativo .fab-chat {
-      background: var(--admin-gradient);
-      color: #09090b;
-      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.45);
-    }
-
-    .fab-chat:hover {
-      transform: scale(1.06);
     }
 
     .fab-badge {
@@ -487,7 +660,6 @@
       align-items: center;
       justify-content: center;
       border: 2px solid var(--bg-dark);
-      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.6);
     }
 
     .chat-drawer {
@@ -495,8 +667,8 @@
       bottom: 92px;
       right: 18px;
       width: calc(100vw - 36px);
-      max-width: 410px;
-      max-height: 76vh;
+      max-width: 400px;
+      max-height: 74vh;
       background: #131317;
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 24px;
@@ -505,10 +677,6 @@
       flex-direction: column;
       overflow: hidden;
       z-index: 1000;
-    }
-
-    body.modo-admin-ativo .chat-drawer {
-      border-color: rgba(245, 158, 11, 0.4);
     }
 
     .drawer-header {
@@ -526,53 +694,13 @@
       flex: 1;
     }
 
-    .drawer-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: #0b0b0e;
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-    }
-
-    .drawer-tab {
-      padding: 8px 6px;
-      border: none;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-
-    .drawer-tab.active {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-    }
-
-    .mini-count {
-      background: #ef4444;
-      color: #fff;
-      font-size: 0.68rem;
-      padding: 1px 6px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
     .chat-mensagens-area {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 290px;
+      max-height: 280px;
       overflow-y: auto;
-      margin-bottom: 12px;
-      padding-right: 4px;
+      margin-bottom: 10px;
     }
 
     .bolha-direita {
@@ -635,203 +763,227 @@
       cursor: pointer;
     }
 
-    .admin-thread-card {
-      background: #18181d;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .admin-thread-card.pendente-borda {
-      border-color: rgba(239, 68, 68, 0.45);
-    }
-
-    .thread-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .btn-abrir-conversa {
-      width: 100%;
-      margin-top: 8px;
-      padding: 8px;
-      background: rgba(139, 92, 246, 0.2);
-      border: 1px solid rgba(139, 92, 246, 0.4);
-      color: #ddd6fe;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
+    .mini-count {
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-weight: 700;
     }
   </style>
 </head>
 <body>
 
 <div class="container">
-  <!-- Barra de Modo Administrador (aparece automaticamente quando você está logado) -->
-  <div id="adminBanner" class="admin-banner">
-    <div class="admin-banner-info">
-      <span class="admin-banner-title">⚡ Modo Administrador Ativo</span>
-      <span id="adminResumoPendentes" class="admin-banner-sub">Verificando mensagens...</span>
-    </div>
-    <div class="admin-banner-actions">
-      <button class="btn-admin-painel" onclick="abrirPainelAdminDireto()">Responder</button>
-      <button class="btn-admin-sair" onclick="sairAdmin()">Sair</button>
-    </div>
-  </div>
-
-  <!-- Caixa de Login Admin (só aparece ao acessar com ?admin=1 na URL) -->
-  <div id="boxLoginAdmin" class="card-box" style="display: none; padding: 16px;">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-      <strong style="font-size: 0.92rem;">Acesso Restrito (Wallison)</strong>
-      <button onclick="document.getElementById('boxLoginAdmin').style.display='none'" style="background:none; border:none; color:#71717a; cursor:pointer;">✕</button>
-    </div>
-    <div style="display: flex; gap: 8px;">
-      <input type="password" id="inputSenhaAdmin" class="input-field" style="margin-bottom:0;" placeholder="Senha admin" onkeydown="if(event.key==='Enter') autenticarAdmin()">
-      <button onclick="autenticarAdmin()" class="btn-primary" style="margin-top:0; width:auto; padding:0 16px;">Entrar</button>
-    </div>
-    <div id="erroAdminLogin" class="status-erro"></div>
-  </div>
-
-  <div class="profile-header">
-    <div class="avatar-ring">
-      <div class="avatar-inner">
-        <img src="perfil.jpg" alt="Wallison" onerror="this.style.display='none'; this.parentElement.innerText='W';">
-      </div>
-    </div>
-    <a href="https://instagram.com/_wallison_m" target="_blank" rel="noopener" class="ig-handle">@_wallison_m</a>
-
-    <div class="badge-seguranca">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-      Conexão Criptografada (HTTPS) • 100% Anônimo
+  <!-- BARRA SUPERIOR DE AUTENTICAÇÃO (ESTILO REDE SOCIAL) -->
+  <nav class="navbar-auth">
+    <div class="nav-brand">
+      <span>🤫</span>
+      <span>@_wallison_m</span>
     </div>
 
-    <h1>Pergunte ao Wallison 🤫</h1>
-    <p>Sem login e sem vínculo com o seu Instagram. Mande para o mural abaixo ou abra o <b>balão de mensagens</b> no canto para falar no privado.</p>
-  </div>
+    <!-- Estado Deslogado -->
+    <div id="navDeslogado" class="nav-buttons">
+      <button class="btn-nav-outline" onclick="abrirModalAuth('login')">Entrar</button>
+      <button class="btn-nav-solid" onclick="abrirModalAuth('cadastro')">Criar conta</button>
+    </div>
 
-  <div class="card-box">
-    <div id="formPublico">
-      <div class="textarea-wrapper">
-        <textarea id="campoPerguntaPublica" placeholder="Escreva sua pergunta anônima com total segurança..." maxlength="400" oninput="document.getElementById('contPub').innerText = this.value.length + '/400'"></textarea>
-        <div class="textarea-footer">
-          <span>🔒 Envio criptografado</span>
-          <span id="contPub">0/400</span>
+    <!-- Estado Logado (Visitante ou Admin) -->
+    <div id="navLogado" class="nav-buttons" style="display: none;">
+      <span id="navBadgeUsuario" class="user-pill"></span>
+      <button class="btn-nav-outline" onclick="fazerLogout()">Sair</button>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- VISÃO 1: PÁGINA DO VISITANTE (MURAL PÚBLICO + ENVIO ANÔNIMO)          -->
+  <!-- ===================================================================== -->
+  <div id="visitorPageView">
+    <div class="profile-header">
+      <div class="avatar-ring">
+        <div class="avatar-inner">
+          <img src="perfil.jpg" alt="Wallison" onerror="this.style.display='none'; this.parentElement.innerText='W';">
         </div>
       </div>
+      <a href="https://instagram.com/_wallison_m" target="_blank" rel="noopener" class="ig-handle">@_wallison_m</a>
 
-      <button id="btnEnviarPublico" class="btn-primary" onclick="enviarPerguntaPublica()">
-        Enviar anonimamente
+      <div class="badge-seguranca">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        Conexão Criptografada (HTTPS) • 100% Anônimo
+      </div>
+
+      <h1>Pergunte ao Wallison 🤫</h1>
+      <p>Envie uma pergunta anônima para o mural abaixo ou crie uma conta discreta no topo para conversar no privado.</p>
+    </div>
+
+    <div class="card-box">
+      <div id="formPublico">
+        <div class="textarea-wrapper">
+          <textarea id="campoPerguntaPublica" placeholder="Escreva sua pergunta anônima com total segurança..." maxlength="400" oninput="document.getElementById('contPub').innerText = this.value.length + '/400'"></textarea>
+          <div class="textarea-footer">
+            <span>🔒 Envio criptografado</span>
+            <span id="contPub">0/400</span>
+          </div>
+        </div>
+
+        <button id="btnEnviarPublico" class="btn-primary" onclick="enviarPerguntaPublica()">
+          Enviar anonimamente
+        </button>
+
+        <div class="garantia-cripto">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          Nenhum dado do seu perfil do Instagram é acessado
+        </div>
+
+        <div id="erroPublico" class="status-erro"></div>
+      </div>
+
+      <div id="sucessoPublico" class="tela-enviado">
+        <div class="check-circle">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
+        <h2 style="font-size: 1.25rem; margin-bottom: 5px;">Enviado com sigilo!</h2>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">Assim que o Wallison responder, aparece no mural abaixo.</p>
+        <button class="btn-secondary" onclick="resetarPublico()">Enviar outra pergunta</button>
+      </div>
+    </div>
+
+    <div class="mural-header">
+      <h2>Respostas no Mural</h2>
+      <span class="live-pill">
+        <span class="dot-live"></span>
+        <span id="totalRespostas">Carregando...</span>
+      </span>
+    </div>
+    <div id="listaRespostas">
+      <div class="estado-vazio">Buscando respostas recentes...</div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VISÃO 2: DASHBOARD EXCLUSIVO DO ADMINISTRADOR (WALLISON)              -->
+  <!-- ===================================================================== -->
+  <div id="adminDashboardView">
+    <div class="admin-hero">
+      <div class="admin-hero-left">
+        <div class="admin-avatar">
+          <img src="perfil.jpg" alt="Wallison" onerror="this.style.display='none';">
+        </div>
+        <div>
+          <strong style="font-size: 1rem; color: #fbbf24; display: block;">Painel de Controle • Wallison</strong>
+          <span style="font-size: 0.76rem; color: var(--text-muted);">Gerencie suas mensagens privadas e o mural público</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-stats-grid">
+      <div class="stat-card">
+        <span id="statPrivPendentes" class="stat-num">0</span>
+        <span class="stat-lbl">Privadas Novas</span>
+      </div>
+      <div class="stat-card">
+        <span id="statPubPendentes" class="stat-num">0</span>
+        <span class="stat-lbl">Públicas Novas</span>
+      </div>
+      <div class="stat-card">
+        <span id="statNoMural" class="stat-num" style="color: #4ade80;">0</span>
+        <span class="stat-lbl">No Mural</span>
+      </div>
+    </div>
+
+    <div class="admin-main-tabs">
+      <button id="dashTabPrivadas" class="admin-main-tab active" onclick="mudarAbaDashboard('privadas')">
+        🔒 Chats Privados <span id="dashBadgePriv" class="mini-count" style="display:none;">0</span>
       </button>
-
-      <div class="garantia-cripto">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-        Nenhum dado do seu perfil do Instagram é acessado
-      </div>
-
-      <div id="erroPublico" class="status-erro"></div>
+      <button id="dashTabPublicas" class="admin-main-tab" onclick="mudarAbaDashboard('publicas')">
+        🌐 Mural Público <span id="dashBadgePub" class="mini-count" style="display:none;">0</span>
+      </button>
     </div>
 
-    <div id="sucessoPublico" class="tela-enviado">
-      <div class="check-circle">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
-      </div>
-      <h2 style="font-size: 1.25rem; margin-bottom: 5px;">Enviado com sigilo!</h2>
-      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">Assim que o Wallison responder, aparece no mural abaixo.</p>
-      <button class="btn-secondary" onclick="resetarPublico()">Enviar outra pergunta</button>
-    </div>
-  </div>
+    <!-- Lista de conversas privadas no Dashboard -->
+    <div id="dashListaPrivadas"></div>
 
-  <div class="mural-header">
-    <h2>Respostas no Mural</h2>
-    <span class="live-pill">
-      <span class="dot-live"></span>
-      <span id="totalRespostas">Carregando...</span>
-    </span>
-  </div>
-  <div id="listaRespostas">
-    <div class="estado-vazio">Buscando respostas recentes...</div>
+    <!-- Conversa privada aberta no Dashboard -->
+    <div id="dashChatAberto" class="card-box" style="display: none; padding: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border);">
+        <button onclick="fecharChatDashboard()" style="background: rgba(255,255,255,0.08); border: none; color: #fff; padding: 6px 12px; border-radius: 10px; font-size: 0.8rem; cursor: pointer;">← Voltar</button>
+        <div style="text-align: right;">
+          <strong id="dashChatNome" style="font-size: 0.95rem; color: #fbbf24; display: block;"></strong>
+          <span id="dashChatMeta" style="font-size: 0.7rem; color: var(--text-muted);"></span>
+        </div>
+      </div>
+      <div id="dashChatMensagens" class="chat-mensagens-area" style="max-height: 360px;"></div>
+      <div style="display: flex; gap: 8px; margin-top: 10px;">
+        <input type="text" id="dashInputRespostaPrivada" class="input-field" style="margin-bottom: 0;" placeholder="Escreva sua resposta privada..." onkeydown="if(event.key==='Enter') enviarRespostaPrivadaDash()">
+        <button onclick="enviarRespostaPrivadaDash()" class="btn-send-icon" style="background: var(--admin-gradient); color: #09090b; padding: 0 18px;">Enviar</button>
+      </div>
+    </div>
+
+    <!-- Lista de perguntas públicas no Dashboard -->
+    <div id="dashListaPublicas" style="display: none;"></div>
   </div>
 </div>
 
-<!-- BALÃO FLUTUANTE -->
-<button class="fab-chat" onclick="alternarBalao()" title="Mensagens Privadas">
+<!-- MODAL DE ENTRAR / CRIAR CONTA (ESTILO REDE SOCIAL) -->
+<div id="modalAuth" class="modal-overlay" onclick="if(event.target===this) fecharModalAuth()">
+  <div class="modal-card">
+    <button class="modal-close" onclick="fecharModalAuth()">✕</button>
+    <div style="text-align: center; margin-bottom: 16px;">
+      <h2 id="modalAuthTitulo" style="font-size: 1.25rem; margin-bottom: 4px;">Bem-vindo</h2>
+      <p id="modalAuthSub" style="font-size: 0.8rem; color: var(--text-muted);">Entre na sua conta ou crie um apelido anônimo</p>
+    </div>
+
+    <div class="auth-tabs">
+      <button id="tabAuthLogin" class="auth-tab active" onclick="alternarAbaModal('login')">Entrar</button>
+      <button id="tabAuthCadastro" class="auth-tab" onclick="alternarAbaModal('cadastro')">Criar conta</button>
+    </div>
+
+    <label class="input-label">Usuário ou Apelido</label>
+    <input type="text" id="authInputUsuario" class="input-field" placeholder="Ex: Visitante_01" maxlength="30">
+
+    <label class="input-label">Senha</label>
+    <input type="password" id="authInputSenha" class="input-field" placeholder="Mínimo 4 caracteres" maxlength="30" onkeydown="if(event.key==='Enter') submeterAuth()">
+
+    <button id="btnSubmeterAuth" class="btn-primary private-style" onclick="submeterAuth()">
+      Entrar
+    </button>
+    <div id="erroAuthModal" class="status-erro"></div>
+  </div>
+</div>
+
+<!-- BALÃO FLUTUANTE DE CHAT PRIVADO (PARA VISITANTES) -->
+<button id="fabChatBtn" class="fab-chat" onclick="alternarBalao()" title="Chat Privado">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
   </svg>
   <span id="fabBadge" class="fab-badge">0</span>
 </button>
 
-<!-- JANELA DO BALÃO -->
 <div id="chatDrawer" class="chat-drawer">
   <div class="drawer-header">
     <div>
-      <strong id="drawerTitulo" style="font-size: 0.95rem;">Chat Privado Criptografado 🔒</strong>
-      <span id="drawerSubtitulo" style="display:block; font-size: 0.72rem; color: var(--text-muted);">Sem vínculo com seu Instagram • Fora do mural</span>
+      <strong style="font-size: 0.95rem;">Chat Privado Criptografado 🔒</strong>
+      <span style="display:block; font-size: 0.72rem; color: var(--text-muted);">Exclusivo para você e o administrador</span>
     </div>
     <button onclick="alternarBalao()" style="background: rgba(255,255,255,0.08); border: none; color: #fff; width: 28px; height: 28px; border-radius: 50%; cursor: pointer;">✕</button>
   </div>
 
-  <!-- VISITANTE: LOGIN PRIVADO -->
-  <div id="viewVisitanteLogin" class="drawer-body">
-    <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.45; margin-bottom: 12px;">
-      Conversa protegida e confidencial, exibida exclusivamente para você e para o administrador (fora do mural público). Escolha um <b>Apelido</b> único e uma <b>Chave Secreta</b> (mínimo 4 caracteres) só sua.
+  <!-- Visitante não logado clicando no balão -->
+  <div id="drawerDeslogado" class="drawer-body" style="text-align: center; padding: 24px 18px;">
+    <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px;">
+      Conversa protegida e confidencial, exibida exclusivamente para você e para o administrador (fora do mural público). Crie uma conta rápida para enviar e ler respostas.
     </p>
-    <label class="input-label">Apelido fictício</label>
-    <input type="text" id="inputApelidoPrivado" class="input-field" placeholder="Ex: Visitante_01" maxlength="30">
-
-    <label class="input-label">Chave Secreta (para você voltar e ler as respostas)</label>
-    <input type="text" id="inputChavePrivada" class="input-field" placeholder="Ex: estrela2026" maxlength="30">
-
-    <button id="btnEntrarPrivado" class="btn-primary private-style" onclick="entrarChatPrivado()">
-      Entrar no Chat Sigiloso
-    </button>
-    <div id="erroPrivadoLogin" class="status-erro"></div>
+    <button class="btn-primary private-style" onclick="alternarBalao(); abrirModalAuth('cadastro');">Criar conta anônima</button>
+    <button class="btn-secondary" onclick="alternarBalao(); abrirModalAuth('login');">Já tenho conta (Entrar)</button>
   </div>
 
-  <!-- VISITANTE: CHAT ATIVO -->
-  <div id="viewVisitanteChat" style="display: none; flex-direction: column; height: 100%;">
-    <div style="padding: 8px 16px; background: rgba(139,92,246,0.1); display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem;">
-      <span>🔒 Apelido: <strong id="lblApelidoAtivo" style="color:#c4b5fd;"></strong></span>
-      <button onclick="sairChatPrivado()" style="background:none; border:none; color:#a1a1aa; text-decoration:underline; cursor:pointer; font-size:0.74rem;">Sair / Trocar</button>
-    </div>
+  <!-- Visitante logado no balão -->
+  <div id="drawerLogado" style="display: none; flex-direction: column; height: 100%;">
     <div id="listaMensagensPrivadas" class="drawer-body chat-mensagens-area"></div>
     <div class="chat-input-bar">
       <input type="text" id="campoMsgPrivada" placeholder="Mensagem privada..." maxlength="400" onkeydown="if(event.key==='Enter') enviarMensagemPrivada()">
       <button id="btnEnviarPrivado" class="btn-send-icon" onclick="enviarMensagemPrivada()">Enviar</button>
-    </div>
-  </div>
-
-  <!-- PAINEL ADMIN -->
-  <div id="viewAdminBalao" style="display: none; flex-direction: column; height: 100%;">
-    <div class="drawer-body">
-      <div class="drawer-tabs">
-        <button id="tabAdminPrivadas" class="drawer-tab active" onclick="mudarAbaAdmin('privadas')">
-          🔒 Privadas <span id="countAdminPrivadas" class="mini-count" style="display:none;">0</span>
-        </button>
-        <button id="tabAdminPublicas" class="drawer-tab" onclick="mudarAbaAdmin('publicas')">
-          🌐 Públicas <span id="countAdminPublicas" class="mini-count" style="display:none;">0</span>
-        </button>
-      </div>
-
-      <div id="adminListaPrivadas"></div>
-
-      <div id="adminConversaAberta" style="display: none;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--border);">
-          <button onclick="voltarListaPrivadasAdmin()" style="background:none; border:none; color:#c4b5fd; font-size:0.8rem; font-weight:600; cursor:pointer;">← Voltar</button>
-          <strong id="adminNomeChatAberto" style="font-size:0.88rem;"></strong>
-        </div>
-        <div id="adminMensagensChatAberto" class="chat-mensagens-area" style="max-height: 230px;"></div>
-        <div style="display:flex; gap:6px; margin-top:8px;">
-          <input type="text" id="adminInputRespostaPrivada" class="input-field" style="margin-bottom:0; padding:9px 11px; font-size:0.85rem;" placeholder="Responder no privado..." onkeydown="if(event.key==='Enter') responderConversaPrivadaAdmin()">
-          <button onclick="responderConversaPrivadaAdmin()" class="btn-send-icon" style="padding:0 12px;">Enviar</button>
-        </div>
-      </div>
-
-      <div id="adminListaPublicas" style="display: none;"></div>
     </div>
   </div>
 </div>
@@ -840,49 +992,203 @@
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxFHxuJHSOKw2vtvTMAJ6AYDNQ03xzRHlVOea3DDkVATvj9WJ9LNl4qElOq1lr0vAjv/exec";
 
   let dadosVisitante = { ip: "Não identificado", pais: "", local: "" };
+  let modoModalAtual = "login";
   let balaoAberto = false;
-  let chatPrivadoAtual = {
-    apelido: localStorage.getItem("wallison_priv_apelido") || "",
-    chave: localStorage.getItem("wallison_priv_chave") || ""
+
+  // Sessão persistente (Visitante ou Admin)
+  let sessaoAtual = {
+    role: localStorage.getItem("wallison_role") || "", // "admin" ou "visitante"
+    usuario: localStorage.getItem("wallison_user") || "",
+    senha: localStorage.getItem("wallison_pass") || ""
   };
-  // Persistência contínua no dispositivo para o Administrador
-  let adminSenha = localStorage.getItem("wallison_admin_pass") || "";
-  let abaAdminAtual = "privadas";
-  let chaveConversaAbertaAdmin = "";
+
+  let abaDashAtual = "privadas";
+  let usuarioChatAbertoDash = "";
   let cacheAdminTodas = [];
   let ultimoHashMural = "";
 
   window.onload = async function() {
-    carregarMural(true);
+    aplicarEstadoSessao();
     registrarAcessoBrasil();
-    atualizarEstadoVisualBalao();
 
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get("admin") === "1" && !adminSenha) {
-      document.getElementById("boxLoginAdmin").style.display = "block";
-    }
-
-    if (adminSenha) {
-      ativarModoAdminVisual();
+    if (sessaoAtual.role === "admin") {
       await sincronizarAdmin();
-    } else if (chatPrivadoAtual.chave) {
-      await sincronizarPrivadoVisitante();
+    } else {
+      await carregarMural(true);
+      if (sessaoAtual.role === "visitante") {
+        await sincronizarPrivadoVisitante();
+      }
     }
 
     setInterval(async () => {
       if (document.hidden) return;
-      if (adminSenha) {
+      if (sessaoAtual.role === "admin") {
         await sincronizarAdmin();
-        await carregarMural(false);
       } else {
         await carregarMural(false);
-        if (chatPrivadoAtual.chave) {
+        if (sessaoAtual.role === "visitante") {
           await sincronizarPrivadoVisitante();
         }
       }
     }, 8000);
   };
 
+  function aplicarEstadoSessao() {
+    const navDeslogado = document.getElementById("navDeslogado");
+    const navLogado = document.getElementById("navLogado");
+    const badgeUser = document.getElementById("navBadgeUsuario");
+    const visitorView = document.getElementById("visitorPageView");
+    const adminView = document.getElementById("adminDashboardView");
+    const fabBtn = document.getElementById("fabChatBtn");
+
+    if (sessaoAtual.role === "admin") {
+      document.body.classList.add("admin-dashboard-mode");
+      navDeslogado.style.display = "none";
+      navLogado.style.display = "flex";
+      badgeUser.innerText = "⚡ Admin: Wallison";
+      badgeUser.style.background = "rgba(245, 158, 11, 0.2)";
+      badgeUser.style.borderColor = "rgba(245, 158, 11, 0.5)";
+      badgeUser.style.color = "#fbbf24";
+
+      visitorView.style.display = "none";
+      adminView.style.display = "block";
+      fabBtn.style.display = "none";
+      document.getElementById("chatDrawer").style.display = "none";
+    } else if (sessaoAtual.role === "visitante") {
+      document.body.classList.remove("admin-dashboard-mode");
+      navDeslogado.style.display = "none";
+      navLogado.style.display = "flex";
+      badgeUser.innerText = `🔒 ${sessaoAtual.usuario}`;
+      badgeUser.style.background = "rgba(139, 92, 246, 0.18)";
+      badgeUser.style.borderColor = "rgba(139, 92, 246, 0.4)";
+      badgeUser.style.color = "#ddd6fe";
+
+      visitorView.style.display = "block";
+      adminView.style.display = "none";
+      fabBtn.style.display = "flex";
+      document.getElementById("drawerDeslogado").style.display = "none";
+      document.getElementById("drawerLogado").style.display = "flex";
+    } else {
+      document.body.classList.remove("admin-dashboard-mode");
+      navDeslogado.style.display = "flex";
+      navLogado.style.display = "none";
+      visitorView.style.display = "block";
+      adminView.style.display = "none";
+      fabBtn.style.display = "flex";
+      document.getElementById("drawerDeslogado").style.display = "block";
+      document.getElementById("drawerLogado").style.display = "none";
+    }
+  }
+
+  /* ===================================================================== */
+  /* MODAL ENTRAR / CRIAR CONTA                                            */
+  /* ===================================================================== */
+  function abrirModalAuth(modo) {
+    alternarAbaModal(modo);
+    document.getElementById("erroAuthModal").style.display = "none";
+    document.getElementById("modalAuth").style.display = "flex";
+  }
+
+  function fecharModalAuth() {
+    document.getElementById("modalAuth").style.display = "none";
+  }
+
+  function alternarAbaModal(modo) {
+    modoModalAtual = modo;
+    document.getElementById("tabAuthLogin").className = modo === "login" ? "auth-tab active" : "auth-tab";
+    document.getElementById("tabAuthCadastro").className = modo === "cadastro" ? "auth-tab active" : "auth-tab";
+    document.getElementById("erroAuthModal").style.display = "none";
+
+    if (modo === "login") {
+      document.getElementById("modalAuthTitulo").innerText = "Entrar na conta";
+      document.getElementById("modalAuthSub").innerText = "Acesse suas mensagens privadas ou o painel administrativo";
+      document.getElementById("btnSubmeterAuth").innerText = "Entrar";
+    } else {
+      document.getElementById("modalAuthTitulo").innerText = "Criar conta anônima";
+      document.getElementById("modalAuthSub").innerText = "Escolha um apelido único e uma senha para suas mensagens privadas";
+      document.getElementById("btnSubmeterAuth").innerText = "Cadastrar e Entrar";
+    }
+  }
+
+  async function submeterAuth() {
+    const usuario = document.getElementById("authInputUsuario").value.trim();
+    const senha = document.getElementById("authInputSenha").value.trim();
+    const erro = document.getElementById("erroAuthModal");
+    const btn = document.getElementById("btnSubmeterAuth");
+
+    erro.style.display = "none";
+    btn.disabled = true;
+    btn.innerText = "Aguarde...";
+
+    try {
+      const url = `${SCRIPT_URL}?acao=auth&modo=${modoModalAtual}&usuario=${encodeURIComponent(usuario)}&senha=${encodeURIComponent(senha)}`;
+      const res = await fetch(url);
+      const json = await res.json();
+
+      if (json.status === "sucesso") {
+        // Se for cadastro novo de visitante, registra a reserva do apelido na planilha
+        if (modoModalAtual === "cadastro" && json.role === "visitante") {
+          await obterDadosRede();
+          await fetch(SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              tipo: "registrar_conta",
+              usuario: json.usuario,
+              senha: senha,
+              ip: dadosVisitante.ip,
+              local: dadosVisitante.local,
+              userAgent: identificarDispositivo()
+            })
+          });
+        }
+
+        sessaoAtual = {
+          role: json.role,
+          usuario: json.usuario,
+          senha: senha
+        };
+        localStorage.setItem("wallison_role", json.role);
+        localStorage.setItem("wallison_user", json.usuario);
+        localStorage.setItem("wallison_pass", senha);
+
+        document.getElementById("authInputSenha").value = "";
+        fecharModalAuth();
+        aplicarEstadoSessao();
+
+        if (json.role === "admin") {
+          await sincronizarAdmin();
+        } else {
+          renderizarChatVisitante(json.mensagens || []);
+          balaoAberto = true;
+          document.getElementById("chatDrawer").style.display = "flex";
+        }
+      } else {
+        erro.style.display = "block";
+        erro.innerText = json.mensagem || "Erro ao autenticar.";
+      }
+    } catch (e) {
+      erro.style.display = "block";
+      erro.innerText = "Falha de conexão. Tente novamente.";
+    } finally {
+      btn.disabled = false;
+      btn.innerText = modoModalAtual === "login" ? "Entrar" : "Cadastrar e Entrar";
+    }
+  }
+
+  function fazerLogout() {
+    sessaoAtual = { role: "", usuario: "", senha: "" };
+    localStorage.removeItem("wallison_role");
+    localStorage.removeItem("wallison_user");
+    localStorage.removeItem("wallison_pass");
+    atualizarBadge(0);
+    aplicarEstadoSessao();
+    carregarMural(true);
+  }
+
+  /* ===================================================================== */
+  /* REDE E ACESSOS                                                        */
+  /* ===================================================================== */
   function identificarDispositivo() {
     const ua = navigator.userAgent;
     let sistema = "Desconhecido";
@@ -951,59 +1257,9 @@
     } catch (e) {}
   }
 
-  function abrirPainelAdminDireto() {
-    balaoAberto = true;
-    document.getElementById("chatDrawer").style.display = "flex";
-    atualizarEstadoVisualBalao();
-    sincronizarAdmin();
-  }
-
-  function alternarBalao() {
-    const drawer = document.getElementById("chatDrawer");
-    balaoAberto = !balaoAberto;
-    drawer.style.display = balaoAberto ? "flex" : "none";
-    atualizarEstadoVisualBalao();
-
-    if (balaoAberto) {
-      if (adminSenha) {
-        sincronizarAdmin();
-      } else if (chatPrivadoAtual.chave) {
-        sincronizarPrivadoVisitante();
-      }
-    }
-  }
-
-  function atualizarEstadoVisualBalao() {
-    document.getElementById("viewVisitanteLogin").style.display = "none";
-    document.getElementById("viewVisitanteChat").style.display = "none";
-    document.getElementById("viewAdminBalao").style.display = "none";
-
-    if (adminSenha) {
-      document.getElementById("drawerTitulo").innerText = "Central do Wallison ⚡";
-      document.getElementById("drawerSubtitulo").innerText = "Responda mensagens privadas e públicas";
-      document.getElementById("viewAdminBalao").style.display = "flex";
-    } else if (chatPrivadoAtual.chave) {
-      document.getElementById("drawerTitulo").innerText = "Chat Privado Criptografado 🔒";
-      document.getElementById("drawerSubtitulo").innerText = "Visível apenas para você e Wallison";
-      document.getElementById("lblApelidoAtivo").innerText = chatPrivadoAtual.apelido;
-      document.getElementById("viewVisitanteChat").style.display = "flex";
-    } else {
-      document.getElementById("drawerTitulo").innerText = "Chat Privado Criptografado 🔒";
-      document.getElementById("drawerSubtitulo").innerText = "Sem vínculo com seu Instagram • Fora do mural";
-      document.getElementById("viewVisitanteLogin").style.display = "block";
-    }
-  }
-
-  function atualizarBadge(quantidade) {
-    const badge = document.getElementById("fabBadge");
-    if (quantidade > 0) {
-      badge.innerText = quantidade > 99 ? "99+" : quantidade;
-      badge.style.display = "flex";
-    } else {
-      badge.style.display = "none";
-    }
-  }
-
+  /* ===================================================================== */
+  /* VISITANTE: MURAL PÚBLICO E CHAT PRIVADO                               */
+  /* ===================================================================== */
   async function enviarPerguntaPublica() {
     const campo = document.getElementById("campoPerguntaPublica");
     const btn = document.getElementById("btnEnviarPublico");
@@ -1040,13 +1296,12 @@
         document.getElementById("contPub").innerText = "0/400";
         document.getElementById("formPublico").style.display = "none";
         document.getElementById("sucessoPublico").style.display = "block";
-        if (adminSenha) sincronizarAdmin();
       } else {
         throw new Error(json.mensagem || "Erro");
       }
     } catch (e) {
       erro.style.display = "block";
-      erro.innerText = e.message || "Não foi possível enviar agora. Tente novamente.";
+      erro.innerText = e.message || "Não foi possível enviar agora.";
     } finally {
       btn.disabled = false;
       btn.innerText = "Enviar anonimamente";
@@ -1098,59 +1353,30 @@
     }
   }
 
-  async function entrarChatPrivado() {
-    const apelido = document.getElementById("inputApelidoPrivado").value.trim();
-    const chave = document.getElementById("inputChavePrivada").value.trim();
-    const erro = document.getElementById("erroPrivadoLogin");
-    const btn = document.getElementById("btnEntrarPrivado");
-
-    if (!chave || chave.length < 4) {
-      erro.style.display = "block";
-      erro.innerText = "A chave secreta deve ter no mínimo 4 caracteres.";
-      return;
-    }
-
-    btn.disabled = true;
-    btn.innerText = "Verificando...";
-    erro.style.display = "none";
-
-    try {
-      const url = `${SCRIPT_URL}?acao=privado&chave=${encodeURIComponent(chave)}&apelido=${encodeURIComponent(apelido)}`;
-      const res = await fetch(url);
-      const json = await res.json();
-      if (json.status === "sucesso") {
-        const apelidoFinal = json.apelido || apelido || "Visitante";
-        chatPrivadoAtual = { apelido: apelidoFinal, chave: chave };
-        localStorage.setItem("wallison_priv_apelido", apelidoFinal);
-        localStorage.setItem("wallison_priv_chave", chave);
-
-        atualizarEstadoVisualBalao();
-        renderizarChatVisitante(json.mensagens);
-      } else {
-        erro.style.display = "block";
-        erro.innerText = json.mensagem || "Erro ao entrar.";
-      }
-    } catch (e) {
-      erro.style.display = "block";
-      erro.innerText = "Erro de conexão. Tente novamente.";
-    } finally {
-      btn.disabled = false;
-      btn.innerText = "Entrar no Chat Sigiloso";
+  function alternarBalao() {
+    const drawer = document.getElementById("chatDrawer");
+    balaoAberto = !balaoAberto;
+    drawer.style.display = balaoAberto ? "flex" : "none";
+    if (balaoAberto && sessaoAtual.role === "visitante") {
+      sincronizarPrivadoVisitante();
     }
   }
 
-  function sairChatPrivado() {
-    chatPrivadoAtual = { apelido: "", chave: "" };
-    localStorage.removeItem("wallison_priv_apelido");
-    localStorage.removeItem("wallison_priv_chave");
-    atualizarBadge(0);
-    atualizarEstadoVisualBalao();
+  function atualizarBadge(qtd) {
+    const badge = document.getElementById("fabBadge");
+    if (qtd > 0) {
+      badge.innerText = qtd > 99 ? "99+" : qtd;
+      badge.style.display = "flex";
+    } else {
+      badge.style.display = "none";
+    }
   }
 
   async function sincronizarPrivadoVisitante() {
-    if (!chatPrivadoAtual.chave) return;
+    if (sessaoAtual.role !== "visitante") return;
     try {
-      const res = await fetch(`${SCRIPT_URL}?acao=privado&chave=${encodeURIComponent(chatPrivadoAtual.chave)}`);
+      const url = `${SCRIPT_URL}?acao=privado&usuario=${encodeURIComponent(sessaoAtual.usuario)}&senha=${encodeURIComponent(sessaoAtual.senha)}`;
+      const res = await fetch(url);
       const json = await res.json();
       if (json.status === "sucesso") {
         renderizarChatVisitante(json.mensagens);
@@ -1160,20 +1386,19 @@
 
   function renderizarChatVisitante(mensagens) {
     const totalRespostas = mensagens.filter(m => Boolean(m.resposta)).length;
-    const chaveLidas = `lidas_priv_${chatPrivadoAtual.chave}`;
-    let vistas = Number(localStorage.getItem(chaveLidas) || 0);
+    const chaveLidas = `lidas_priv_${sessaoAtual.usuario}`;
+    const vistas = Number(localStorage.getItem(chaveLidas) || 0);
 
     if (balaoAberto) {
       localStorage.setItem(chaveLidas, totalRespostas);
       atualizarBadge(0);
     } else {
-      const naoLidas = Math.max(0, totalRespostas - vistas);
-      atualizarBadge(naoLidas);
+      atualizarBadge(Math.max(0, totalRespostas - vistas));
     }
 
     const area = document.getElementById("listaMensagensPrivadas");
     if (!mensagens || mensagens.length === 0) {
-      area.innerHTML = '<div class="estado-vazio">Sala protegida criada! Envie sua primeira mensagem abaixo.</div>';
+      area.innerHTML = '<div class="estado-vazio">Conta conectada! Envie sua primeira mensagem privada abaixo.</div>';
       return;
     }
 
@@ -1204,11 +1429,10 @@
     const campo = document.getElementById("campoMsgPrivada");
     const btn = document.getElementById("btnEnviarPrivado");
     const texto = campo.value.trim();
-    if (!texto) return;
+    if (!texto || sessaoAtual.role !== "visitante") return;
 
     btn.disabled = true;
     btn.innerText = "...";
-
     await obterDadosRede();
 
     try {
@@ -1218,8 +1442,8 @@
         body: JSON.stringify({
           tipo: "pergunta",
           pergunta: texto,
-          apelido: chatPrivadoAtual.apelido,
-          chave: chatPrivadoAtual.chave,
+          apelido: sessaoAtual.usuario,
+          chave: sessaoAtual.senha,
           ip: dadosVisitante.ip,
           local: dadosVisitante.local,
           userAgent: identificarDispositivo()
@@ -1240,196 +1464,158 @@
     }
   }
 
-  async function autenticarAdmin() {
-    const senha = document.getElementById("inputSenhaAdmin").value.trim();
-    const erro = document.getElementById("erroAdminLogin");
-    if (!senha) return;
-
-    erro.style.display = "none";
-    try {
-      const res = await fetch(`${SCRIPT_URL}?acao=admin&senha=${encodeURIComponent(senha)}`);
-      const json = await res.json();
-      if (json.status === "sucesso") {
-        adminSenha = senha;
-        localStorage.setItem("wallison_admin_pass", senha);
-        cacheAdminTodas = json.lista;
-        document.getElementById("boxLoginAdmin").style.display = "none";
-        ativarModoAdminVisual();
-        renderizarAdminCompleto();
-        balaoAberto = true;
-        document.getElementById("chatDrawer").style.display = "flex";
-        atualizarEstadoVisualBalao();
-      } else {
-        erro.style.display = "block";
-        erro.innerText = json.mensagem || "Senha incorreta.";
-      }
-    } catch (e) {
-      erro.style.display = "block";
-      erro.innerText = "Erro ao conectar.";
-    }
-  }
-
-  function sairAdmin() {
-    adminSenha = "";
-    localStorage.removeItem("wallison_admin_pass");
-    document.body.classList.remove("modo-admin-ativo");
-    document.getElementById("adminBanner").style.display = "none";
-    atualizarBadge(0);
-    atualizarEstadoVisualBalao();
-  }
-
-  function ativarModoAdminVisual() {
-    document.body.classList.add("modo-admin-ativo");
-    document.getElementById("adminBanner").style.display = "flex";
-    atualizarEstadoVisualBalao();
-  }
-
+  /* ===================================================================== */
+  /* DASHBOARD EXCLUSIVO DO ADMINISTRADOR                                  */
+  /* ===================================================================== */
   async function sincronizarAdmin() {
-    if (!adminSenha) return;
+    if (sessaoAtual.role !== "admin") return;
     try {
-      const res = await fetch(`${SCRIPT_URL}?acao=admin&senha=${encodeURIComponent(adminSenha)}`);
+      const res = await fetch(`${SCRIPT_URL}?acao=admin&senha=${encodeURIComponent(sessaoAtual.senha)}`);
       const json = await res.json();
       if (json.status === "sucesso") {
         cacheAdminTodas = json.lista;
-        renderizarAdminCompleto();
-      } else if (json.mensagem === "Senha incorreta.") {
-        sairAdmin();
+        renderizarDashboardAdmin();
+      } else if (json.mensagem === "Acesso negado.") {
+        fazerLogout();
       }
     } catch (e) {}
   }
 
-  function mudarAbaAdmin(aba) {
-    abaAdminAtual = aba;
-    document.getElementById("tabAdminPrivadas").className = aba === "privadas" ? "drawer-tab active" : "drawer-tab";
-    document.getElementById("tabAdminPublicas").className = aba === "publicas" ? "drawer-tab active" : "drawer-tab";
+  function mudarAbaDashboard(aba) {
+    abaDashAtual = aba;
+    document.getElementById("dashTabPrivadas").className = aba === "privadas" ? "admin-main-tab active" : "admin-main-tab";
+    document.getElementById("dashTabPublicas").className = aba === "publicas" ? "admin-main-tab active" : "admin-main-tab";
 
-    document.getElementById("adminListaPrivadas").style.display = aba === "privadas" && !chaveConversaAbertaAdmin ? "block" : "none";
-    document.getElementById("adminConversaAberta").style.display = aba === "privadas" && chaveConversaAbertaAdmin ? "block" : "none";
-    document.getElementById("adminListaPublicas").style.display = aba === "publicas" ? "block" : "none";
+    document.getElementById("dashListaPrivadas").style.display = aba === "privadas" && !usuarioChatAbertoDash ? "block" : "none";
+    document.getElementById("dashChatAberto").style.display = aba === "privadas" && usuarioChatAbertoDash ? "block" : "none";
+    document.getElementById("dashListaPublicas").style.display = aba === "publicas" ? "block" : "none";
   }
 
-  function renderizarAdminCompleto() {
+  function renderizarDashboardAdmin() {
     const ativas = cacheAdminTodas.filter(item => String(item.status).toLowerCase() !== "oculta");
-    const pendentesPrivadas = ativas.filter(item => item.chave && !item.resposta);
-    const pendentesPublicas = ativas.filter(item => !item.chave && !item.resposta);
-    const totalPendentes = pendentesPrivadas.length + pendentesPublicas.length;
+    const privPendentes = ativas.filter(item => item.chave && !item.resposta);
+    const pubPendentes = ativas.filter(item => !item.chave && !item.resposta);
+    const noMural = ativas.filter(item => !item.chave && item.resposta && String(item.status).toLowerCase() === "respondida");
 
-    atualizarBadge(totalPendentes);
+    document.getElementById("statPrivPendentes").innerText = privPendentes.length;
+    document.getElementById("statPubPendentes").innerText = pubPendentes.length;
+    document.getElementById("statNoMural").innerText = noMural.length;
 
-    const resumoBanner = document.getElementById("adminResumoPendentes");
-    if (resumoBanner) {
-      resumoBanner.innerText = totalPendentes > 0
-        ? `${totalPendentes} pendente(s) (${pendentesPrivadas.length} privada, ${pendentesPublicas.length} pública)`
-        : "Tudo respondido • Conectado como Wallison";
-    }
+    const bPriv = document.getElementById("dashBadgePriv");
+    bPriv.style.display = privPendentes.length > 0 ? "inline-block" : "none";
+    bPriv.innerText = privPendentes.length;
 
-    if (document.activeElement && document.getElementById("chatDrawer").contains(document.activeElement) && document.activeElement.tagName === "INPUT") {
-      return;
-    }
+    const bPub = document.getElementById("dashBadgePub");
+    bPub.style.display = pubPendentes.length > 0 ? "inline-block" : "none";
+    bPub.innerText = pubPendentes.length;
 
-    const badgePriv = document.getElementById("countAdminPrivadas");
-    badgePriv.style.display = pendentesPrivadas.length > 0 ? "inline-block" : "none";
-    badgePriv.innerText = pendentesPrivadas.length;
+    if (document.activeElement && document.activeElement.tagName === "INPUT") return;
 
-    const badgePub = document.getElementById("countAdminPublicas");
-    badgePub.style.display = pendentesPublicas.length > 0 ? "inline-block" : "none";
-    badgePub.innerText = pendentesPublicas.length;
-
-    const gruposPrivados = {};
+    // Agrupar conversas privadas por Apelido/Usuário
+    const grupos = {};
     ativas.filter(item => item.chave).forEach(item => {
-      if (!gruposPrivados[item.chave]) {
-        gruposPrivados[item.chave] = {
-          chave: item.chave,
-          apelido: item.apelido || "Visitante",
+      const chaveGrupo = item.apelido || item.chave;
+      if (!grupos[chaveGrupo]) {
+        grupos[chaveGrupo] = {
+          usuario: chaveGrupo,
           ip: item.ip || "",
+          dispositivo: item.dispositivo || "",
           mensagens: [],
           naoRespondidas: 0
         };
       }
-      gruposPrivados[item.chave].mensagens.push(item);
-      if (!item.resposta) gruposPrivados[item.chave].naoRespondidas++;
+      grupos[chaveGrupo].mensagens.push(item);
+      if (!item.resposta) grupos[chaveGrupo].naoRespondidas++;
     });
 
-    const elListaPriv = document.getElementById("adminListaPrivadas");
-    const chaves = Object.keys(gruposPrivados);
-    if (chaves.length === 0) {
-      elListaPriv.innerHTML = '<div class="estado-vazio">Nenhuma conversa privada ainda.</div>';
+    const elPriv = document.getElementById("dashListaPrivadas");
+    const nomes = Object.keys(grupos);
+    if (nomes.length === 0) {
+      elPriv.innerHTML = '<div class="estado-vazio">Nenhuma mensagem privada recebida ainda.</div>';
     } else {
-      elListaPriv.innerHTML = "";
-      chaves.reverse().forEach(ch => {
-        const g = gruposPrivados[ch];
+      elPriv.innerHTML = "";
+      nomes.reverse().forEach(nome => {
+        const g = grupos[nome];
         const ultima = g.mensagens[g.mensagens.length - 1];
         const card = document.createElement("div");
-        card.className = `admin-thread-card ${g.naoRespondidas > 0 ? 'pendente-borda' : ''}`;
+        card.className = `admin-item-card ${g.naoRespondidas > 0 ? "pendente" : ""}`;
         card.innerHTML = `
-          <div class="thread-header">
-            <strong style="font-size:0.88rem; color:#fff;">🔒 ${escaparHTML(g.apelido)}</strong>
-            ${g.naoRespondidas > 0 ? `<span class="mini-count">${g.naoRespondidas} nova(s)</span>` : `<span style="font-size:0.7rem; color:#4ade80;">Respondida</span>`}
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:0.98rem; color:#fff;">🔒 ${escaparHTML(g.usuario)}</strong>
+            ${g.naoRespondidas > 0 ? `<span class="mini-count">${g.naoRespondidas} pendente(s)</span>` : `<span style="font-size:0.75rem; color:#4ade80; font-weight:600;">✓ Respondida</span>`}
           </div>
-          <div style="font-size:0.7rem; color:#71717a; margin-bottom:4px;">📍 ${escaparHTML(g.ip)}</div>
-          <div style="font-size:0.8rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-            "${escaparHTML(ultima.pergunta)}"
+          <div class="meta-tags">
+            <span class="meta-tag">📍 ${escaparHTML(g.ip)}</span>
+            <span class="meta-tag">📱 ${escaparHTML(g.dispositivo)}</span>
           </div>
-          <button class="btn-abrir-conversa" onclick="abrirConversaPrivadaAdmin('${escaparHTML(ch)}')">Abrir Chat</button>
+          <p style="font-size:0.88rem; color:#d4d4d8; margin-bottom:12px;">"${escaparHTML(ultima.pergunta)}"</p>
+          <button onclick="abrirChatDashboard('${escaparHTML(nome)}')" class="btn-primary" style="margin-top:0; padding:10px; font-size:0.85rem; background:var(--private-gradient);">
+            Abrir Conversa
+          </button>
         `;
-        elListaPriv.appendChild(card);
+        elPriv.appendChild(card);
       });
     }
 
-    if (chaveConversaAbertaAdmin && gruposPrivados[chaveConversaAbertaAdmin]) {
-      renderizarChatEspecificoAdmin(gruposPrivados[chaveConversaAbertaAdmin]);
+    if (usuarioChatAbertoDash && grupos[usuarioChatAbertoDash]) {
+      renderizarChatAbertoDash(grupos[usuarioChatAbertoDash]);
     }
 
-    const publicasOrdenadas = [...ativas.filter(item => !item.chave)].reverse();
-    const elListaPub = document.getElementById("adminListaPublicas");
-    if (publicasOrdenadas.length === 0) {
-      elListaPub.innerHTML = '<div class="estado-vazio">Nenhuma pergunta pública recebida.</div>';
+    // Lista de perguntas públicas
+    const publicas = [...ativas.filter(item => !item.chave)].reverse();
+    const elPub = document.getElementById("dashListaPublicas");
+    if (publicas.length === 0) {
+      elPub.innerHTML = '<div class="estado-vazio">Nenhuma pergunta pública recebida ainda.</div>';
     } else {
-      elListaPub.innerHTML = "";
-      publicasOrdenadas.forEach(item => {
+      elPub.innerHTML = "";
+      publicas.forEach(item => {
         const pendente = !item.resposta;
         const card = document.createElement("div");
-        card.className = `admin-thread-card ${pendente ? 'pendente-borda' : ''}`;
+        card.className = `admin-item-card ${pendente ? "pendente" : ""}`;
         card.innerHTML = `
-          <div class="thread-header">
-            <span style="font-size:0.7rem; color:#a1a1aa;">${escaparHTML(item.dispositivo)}</span>
-            <span style="font-size:0.7rem; color:${pendente ? '#facc15' : '#4ade80'}; font-weight:700;">${pendente ? 'Pendente' : 'No Mural'}</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-size:0.74rem; color:var(--text-muted);">${escaparHTML(item.data)}</span>
+            <span style="font-size:0.74rem; font-weight:700; color:${pendente ? "#fbbf24" : "#4ade80"};">${pendente ? "● Aguardando resposta" : "✓ Publicada no mural"}</span>
           </div>
-          <div style="font-size:0.68rem; color:#71717a; margin-bottom:6px;">📍 ${escaparHTML(item.ip)}</div>
-          <div style="font-size:0.88rem; font-weight:600; margin-bottom:8px;">"${escaparHTML(item.pergunta)}"</div>
-          <div style="display:flex; gap:6px;">
-            <input type="text" id="pub_resp_${item.linhaPlanilha}" class="input-field" style="margin-bottom:0; padding:8px 10px; font-size:0.82rem;" placeholder="Responder no mural..." value="${escaparHTML(item.resposta)}">
-            <button onclick="responderPublicaAdmin(${item.linhaPlanilha})" class="btn-send-icon" style="padding:0 11px; font-size:0.8rem;">OK</button>
-            <button onclick="ocultarItemAdmin(${item.linhaPlanilha})" style="background:rgba(239,68,68,0.15); border:none; color:#fca5a5; border-radius:10px; padding:0 9px; cursor:pointer;">✕</button>
+          <div class="meta-tags">
+            <span class="meta-tag">📍 ${escaparHTML(item.ip)}</span>
+            <span class="meta-tag">📱 ${escaparHTML(item.dispositivo)}</span>
+          </div>
+          <p style="font-size:0.96rem; font-weight:600; margin-bottom:12px;">"${escaparHTML(item.pergunta)}"</p>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="dash_pub_${item.linhaPlanilha}" class="input-field" style="margin-bottom:0;" placeholder="Escreva a resposta para publicar no mural..." value="${escaparHTML(item.resposta)}">
+            <button onclick="responderPublicaDash(${item.linhaPlanilha})" class="btn-send-icon" style="background:var(--admin-gradient); color:#09090b; padding:0 16px;">Publicar</button>
+            <button onclick="ocultarItemDash(${item.linhaPlanilha})" style="background:rgba(239,68,68,0.16); border:1px solid rgba(239,68,68,0.3); color:#fca5a5; border-radius:12px; padding:0 12px; cursor:pointer;" title="Ocultar">✕</button>
           </div>
         `;
-        elListaPub.appendChild(card);
+        elPub.appendChild(card);
       });
     }
   }
 
-  function abrirConversaPrivadaAdmin(chave) {
-    chaveConversaAbertaAdmin = chave;
-    document.getElementById("adminListaPrivadas").style.display = "none";
-    document.getElementById("adminConversaAberta").style.display = "block";
-    renderizarAdminCompleto();
+  function abrirChatDashboard(nome) {
+    usuarioChatAbertoDash = nome;
+    document.getElementById("dashListaPrivadas").style.display = "none";
+    document.getElementById("dashChatAberto").style.display = "block";
+    renderizarDashboardAdmin();
   }
 
-  function voltarListaPrivadasAdmin() {
-    chaveConversaAbertaAdmin = "";
-    document.getElementById("adminConversaAberta").style.display = "none";
-    document.getElementById("adminListaPrivadas").style.display = "block";
+  function fecharChatDashboard() {
+    usuarioChatAbertoDash = "";
+    document.getElementById("dashChatAberto").style.display = "none";
+    document.getElementById("dashListaPrivadas").style.display = "block";
   }
 
-  function renderizarChatEspecificoAdmin(grupo) {
-    document.getElementById("adminNomeChatAberto").innerText = `🔒 ${grupo.apelido}`;
-    const area = document.getElementById("adminMensagensChatAberto");
+  function renderizarChatAbertoDash(grupo) {
+    document.getElementById("dashChatNome").innerText = `🔒 ${grupo.usuario}`;
+    document.getElementById("dashChatMeta").innerText = `${grupo.ip} • ${grupo.dispositivo}`;
+    const area = document.getElementById("dashChatMensagens");
     area.innerHTML = "";
     grupo.mensagens.forEach(m => {
       const bUser = document.createElement("div");
       bUser.className = "bolha-esquerda";
       bUser.innerHTML = `
-        <span class="bolha-meta">${escaparHTML(grupo.apelido)}</span>
+        <span class="bolha-meta">${escaparHTML(grupo.usuario)}</span>
         <div class="bolha-txt">${escaparHTML(m.pergunta)}</div>
       `;
       area.appendChild(bUser);
@@ -1438,7 +1624,7 @@
         const bResp = document.createElement("div");
         bResp.className = "bolha-direita";
         bResp.innerHTML = `
-          <span class="bolha-meta" style="color:#4ade80;">Você</span>
+          <span class="bolha-meta" style="color:#fbbf24;">Você (Admin)</span>
           <div class="bolha-txt">${escaparHTML(m.resposta)}</div>
         `;
         area.appendChild(bResp);
@@ -1447,14 +1633,14 @@
     area.scrollTop = area.scrollHeight;
   }
 
-  async function responderConversaPrivadaAdmin() {
-    const input = document.getElementById("adminInputRespostaPrivada");
+  async function enviarRespostaPrivadaDash() {
+    const input = document.getElementById("dashInputRespostaPrivada");
     const texto = input.value.trim();
-    if (!texto || !chaveConversaAbertaAdmin) return;
+    if (!texto || !usuarioChatAbertoDash) return;
 
-    const msgsGrupo = cacheAdminTodas.filter(m => m.chave === chaveConversaAbertaAdmin && String(m.status).toLowerCase() !== "oculta");
-    if (msgsGrupo.length === 0) return;
-    const alvo = msgsGrupo[msgsGrupo.length - 1];
+    const msgs = cacheAdminTodas.filter(m => (m.apelido || m.chave) === usuarioChatAbertoDash && String(m.status).toLowerCase() !== "oculta");
+    if (msgs.length === 0) return;
+    const alvo = msgs[msgs.length - 1];
     const respostaFinal = alvo.resposta ? `${alvo.resposta}\n${texto}` : texto;
 
     input.value = "";
@@ -1464,7 +1650,7 @@
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
           tipo: "responder_admin",
-          senha: adminSenha,
+          senha: sessaoAtual.senha,
           linhaPlanilha: alvo.linhaPlanilha,
           resposta: respostaFinal
         })
@@ -1475,8 +1661,8 @@
     }
   }
 
-  async function responderPublicaAdmin(linhaPlanilha) {
-    const input = document.getElementById(`pub_resp_${linhaPlanilha}`);
+  async function responderPublicaDash(linhaPlanilha) {
+    const input = document.getElementById(`dash_pub_${linhaPlanilha}`);
     const texto = input.value.trim();
     if (!texto) return;
 
@@ -1486,19 +1672,18 @@
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
           tipo: "responder_admin",
-          senha: adminSenha,
+          senha: sessaoAtual.senha,
           linhaPlanilha: linhaPlanilha,
           resposta: texto
         })
       });
       await sincronizarAdmin();
-      await carregarMural(true);
     } catch (e) {
       alert("Erro ao publicar resposta.");
     }
   }
 
-  async function ocultarItemAdmin(linhaPlanilha) {
+  async function ocultarItemDash(linhaPlanilha) {
     if (!confirm("Ocultar esta pergunta?")) return;
     try {
       await fetch(SCRIPT_URL, {
@@ -1506,12 +1691,11 @@
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
           tipo: "ocultar_admin",
-          senha: adminSenha,
+          senha: sessaoAtual.senha,
           linhaPlanilha: linhaPlanilha
         })
       });
       await sincronizarAdmin();
-      await carregarMural(true);
     } catch (e) {}
   }
 
